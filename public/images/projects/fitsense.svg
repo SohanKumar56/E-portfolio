@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <radialGradient id="fitGlow" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.18" />
+      <stop offset="55%" stop-color="#10b981" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="55%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#27272a" stroke-width="0.7" stroke-opacity="0.55" />
+    </pattern>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="#09090b" />
+  <rect width="1280" height="720" fill="url(#grid)" />
+  <rect width="1280" height="720" fill="url(#fitGlow)" />
+
+  <!-- Main Dashboard Frame -->
+  <g transform="translate(170, 118)">
+    <rect width="940" height="484" rx="28" fill="#0e0e13" stroke="#3f3f46" stroke-width="1.6" />
+    <!-- Top bar -->
+    <circle cx="32" cy="30" r="5" fill="#3f3f46" />
+    <circle cx="52" cy="30" r="5" fill="#3f3f46" />
+    <circle cx="72" cy="30" r="5" fill="#3b82f6" opacity="0.85" />
+    <line x1="0" y1="56" x2="940" y2="56" stroke="#27272a" stroke-width="1.2" />
+
+    <!-- Left Metric Ring Card -->
+    <g transform="translate(36, 86)">
+      <rect width="268" height="360" rx="20" fill="#13131a" stroke="#27272a" stroke-width="1.2" />
+      <!-- Outer ring track -->
+      <circle cx="134" cy="142" r="76" stroke="#27272a" stroke-width="14" fill="none" />
+      <!-- Progress arc -->
+      <circle
+        cx="134"
+        cy="142"
+        r="76"
+        stroke="url(#lineGrad)"
+        stroke-width="14"
+        stroke-linecap="round"
+        stroke-dasharray="360 478"
+        transform="rotate(-90 134 142)"
+        fill="none"
+        filter="url(#glow)"
+      />
+      <!-- Inner ring -->
+      <circle cx="134" cy="142" r="50" stroke="#27272a" stroke-width="10" fill="none" />
+      <circle
+        cx="134"
+        cy="142"
+        r="50"
+        stroke="#34d399"
+        stroke-opacity="0.85"
+        stroke-width="10"
+        stroke-linecap="round"
+        stroke-dasharray="215 315"
+        transform="rotate(-90 134 142)"
+        fill="none"
+      />
+      <circle cx="134" cy="142" r="8" fill="#60a5fa" filter="url(#glow)" />
+
+      <!-- Abstract metric rows -->
+      <rect x="34" y="256" width="200" height="14" rx="7" fill="#1e293b" />
+      <rect x="34" y="256" width="144" height="14" rx="7" fill="#3b82f6" opacity="0.85" />
+
+      <rect x="34" y="288" width="200" height="14" rx="7" fill="#1e293b" />
+      <rect x="34" y="288" width="116" height="14" rx="7" fill="#34d399" opacity="0.8" />
+
+      <rect x="34" y="320" width="200" height="14" rx="7" fill="#1e293b" />
+      <rect x="34" y="320" width="164" height="14" rx="7" fill="#38bdf8" opacity="0.78" />
+    </g>
+
+    <!-- Right Upper Trend Chart Card (Progressive Overload / Heart Pulse) -->
+    <g transform="translate(332, 86)">
+      <rect width="572" height="202" rx="20" fill="#13131a" stroke="#27272a" stroke-width="1.2" />
+      <!-- Horizontal guide lines -->
+      <line x1="28" y1="62" x2="544" y2="62" stroke="#27272a" stroke-dasharray="4 6" />
+      <line x1="28" y1="112" x2="544" y2="112" stroke="#27272a" stroke-dasharray="4 6" />
+      <line x1="28" y1="162" x2="544" y2="162" stroke="#27272a" stroke-dasharray="4 6" />
+
+      <!-- Area fill -->
+      <path
+        d="M36 154 C 98 148, 128 118, 186 124 C 244 130, 276 82, 336 92 C 396 102, 430 56, 488 60 L 536 42 L 536 172 L 36 172 Z"
+        fill="url(#areaGrad)"
+      />
+      <!-- Trend line -->
+      <path
+        d="M36 154 C 98 148, 128 118, 186 124 C 244 130, 276 82, 336 92 C 396 102, 430 56, 488 60 L 536 42"
+        stroke="url(#lineGrad)"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        fill="none"
+        filter="url(#glow)"
+      />
+      <!-- Data nodes -->
+      <g fill="#09090b" stroke="#93c5fd" stroke-width="2.4" filter="url(#glow)">
+        <circle cx="186" cy="124" r="6" />
+        <circle cx="336" cy="92" r="6" />
+        <circle cx="488" cy="60" r="6" />
+        <circle cx="536" cy="42" r="7" fill="#3b82f6" />
+      </g>
+    </g>
+
+    <!-- Right Lower Progressive Bar Chart -->
+    <g transform="translate(332, 312)">
+      <rect width="572" height="134" rx="20" fill="#13131a" stroke="#27272a" stroke-width="1.2" />
+      <g transform="translate(46, 26)">
+        <rect x="0" y="54" width="38" height="32" rx="8" fill="#1e293b" />
+        <rect x="64" y="42" width="38" height="44" rx="8" fill="#1d4ed8" opacity="0.5" />
+        <rect x="128" y="48" width="38" height="38" rx="8" fill="#1d4ed8" opacity="0.6" />
+        <rect x="192" y="30" width="38" height="56" rx="8" fill="#2563eb" opacity="0.72" />
+        <rect x="256" y="22" width="38" height="64" rx="8" fill="#38bdf8" opacity="0.78" />
+        <rect x="320" y="14" width="38" height="72" rx="8" fill="#3b82f6" opacity="0.88" />
+        <rect x="384" y="8" width="38" height="78" rx="8" fill="#34d399" opacity="0.82" filter="url(#glow)" />
+        <rect x="448" y="2" width="38" height="84" rx="8" fill="url(#lineGrad)" filter="url(#glow)" />
+      </g>
+    </g>
+  </g>
+</svg>

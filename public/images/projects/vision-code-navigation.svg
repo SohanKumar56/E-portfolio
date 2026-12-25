@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <radialGradient id="glowCenter" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.18" />
+      <stop offset="60%" stop-color="#1d4ed8" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="linkLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.95" />
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#27272a" stroke-width="0.7" stroke-opacity="0.55" />
+    </pattern>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="#09090b" />
+  <rect width="1280" height="720" fill="url(#grid)" />
+  <rect width="1280" height="720" fill="url(#glowCenter)" />
+
+  <!-- Mobile Screenshot Frame (Left) -->
+  <g transform="translate(210, 128)">
+    <rect width="268" height="464" rx="34" fill="#0f0f14" stroke="#3f3f46" stroke-width="2" />
+    <rect x="14" y="16" width="240" height="432" rx="22" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <!-- Top notch -->
+    <rect x="96" y="28" width="76" height="8" rx="4" fill="#27272a" />
+
+    <!-- Abstract UI elements -->
+    <rect x="34" y="62" width="110" height="16" rx="5" fill="#27272a" />
+    <rect x="34" y="90" width="198" height="110" rx="14" fill="#18181b" stroke="#27272a" />
+
+    <!-- OCR Scanned UI Button / Element (highlighted) -->
+    <g filter="url(#softGlow)">
+      <rect x="34" y="232" width="198" height="46" rx="12" fill="#172554" fill-opacity="0.65" stroke="#3b82f6" stroke-width="2" />
+      <rect x="64" y="250" width="112" height="10" rx="5" fill="#93c5fd" />
+    </g>
+
+    <!-- Corner Reticles around OCR target -->
+    <path d="M26 240 L26 224 L42 224" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M224 224 L240 224 L240 240" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M26 270 L26 286 L42 286" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M224 286 L240 286 L240 270" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" />
+
+    <!-- Lower UI rows -->
+    <rect x="34" y="308" width="198" height="34" rx="10" fill="#141418" stroke="#27272a" />
+    <rect x="34" y="356" width="152" height="34" rx="10" fill="#141418" stroke="#27272a" />
+    <rect x="34" y="408" width="84" height="12" rx="6" fill="#27272a" />
+  </g>
+
+  <!-- Central OCR / LLM Mapping Node -->
+  <g transform="translate(640, 360)">
+    <g filter="url(#softGlow)">
+      <path d="M0 -44 L44 0 L0 44 L-44 0 Z" fill="#0f172a" stroke="#3b82f6" stroke-width="2.2" />
+      <path d="M0 -22 L22 0 L0 22 L-22 0 Z" fill="#1d4ed8" fill-opacity="0.45" stroke="#93c5fd" stroke-width="1.5" />
+      <circle cx="0" cy="0" r="5" fill="#93c5fd" />
+    </g>
+    <circle cx="0" cy="0" r="68" stroke="#3b82f6" stroke-opacity="0.2" stroke-dasharray="5 7" />
+  </g>
+
+  <!-- Signal Routing Paths -->
+  <g stroke="url(#linkLine)" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M478 383 C 538 383, 550 360, 596 360" />
+    <path d="M684 360 C 736 360, 742 308, 796 308" />
+    <path d="M684 360 C 738 360, 748 418, 796 418" stroke-opacity="0.4" stroke-dasharray="6 7" />
+    <path d="M684 360 C 738 360, 748 228, 796 228" stroke-opacity="0.35" stroke-dasharray="6 7" />
+  </g>
+
+  <g filter="url(#softGlow)">
+    <circle cx="478" cy="383" r="5" fill="#60a5fa" />
+    <circle cx="796" cy="308" r="5" fill="#60a5fa" />
+  </g>
+
+  <!-- Source File / Code Editor Panel (Right) -->
+  <g transform="translate(796, 152)">
+    <rect width="302" height="416" rx="22" fill="#0f0f14" stroke="#3f3f46" stroke-width="1.8" />
+    <!-- Window Dots -->
+    <circle cx="28" cy="28" r="5" fill="#3f3f46" />
+    <circle cx="48" cy="28" r="5" fill="#3f3f46" />
+    <circle cx="68" cy="28" r="5" fill="#3b82f6" opacity="0.8" />
+    <line x1="0" y1="52" x2="302" y2="52" stroke="#27272a" stroke-width="1.2" />
+
+    <!-- File Tree / Code Lines -->
+    <g transform="translate(26, 78)">
+      <!-- Neutral lines -->
+      <rect x="0" y="0" width="94" height="10" rx="5" fill="#3f3f46" />
+      <rect x="18" y="26" width="142" height="10" rx="5" fill="#27272a" />
+      <rect x="18" y="52" width="110" height="10" rx="5" fill="#27272a" />
+
+      <!-- Highlighted Matched Source File Line -->
+      <g filter="url(#softGlow)">
+        <rect x="-10" y="76" width="268" height="36" rx="10" fill="#172554" fill-opacity="0.7" stroke="#3b82f6" stroke-width="1.8" />
+        <rect x="8" y="89" width="136" height="10" rx="5" fill="#93c5fd" />
+        <rect x="156" y="89" width="64" height="10" rx="5" fill="#3b82f6" />
+      </g>
+
+      <!-- More code lines -->
+      <rect x="18" y="134" width="166" height="10" rx="5" fill="#27272a" />
+      <rect x="34" y="160" width="118" height="10" rx="5" fill="#27272a" />
+      <rect x="34" y="186" width="150" height="10" rx="5" fill="#3f3f46" />
+      <rect x="18" y="212" width="88" height="10" rx="5" fill="#27272a" />
+      <rect x="0" y="246" width="126" height="10" rx="5" fill="#3f3f46" />
+      <rect x="18" y="272" width="174" height="10" rx="5" fill="#27272a" />
+      <rect x="18" y="298" width="96" height="10" rx="5" fill="#27272a" />
+    </g>
+  </g>
+</svg>

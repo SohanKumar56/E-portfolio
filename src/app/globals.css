@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #09090b;
+  --color-surface: #111114;
+  --color-surface-elevated: #141418;
+  --color-border-subtle: #27272a;
+  --color-accent: #3b82f6;
+  --color-accent-bright: #60a5fa;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #09090b;
+    color: #fafafa;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #09090b;
+    color: #f4f4f5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(59, 130, 246, 0.28);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle engineering grid background for hero & section framing */
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(63, 63, 70, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(63, 63, 70, 0.22) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Uplifted light blue-white container card behind each content section */
+.section-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  border: 1px solid rgba(191, 219, 254, 0.85);
+  background: linear-gradient(180deg, #f8fbff 0%, #e9f2ff 100%);
+  color: #0f172a;
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(147, 197, 253, 0.2),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-card:hover {
+  border-color: rgba(147, 197, 253, 0.95);
+  box-shadow:
+    0 28px 70px -20px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(59, 130, 246, 0.28),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1);
+}
+
+@media (min-width: 640px) {
+  .section-card {
+    border-radius: 2.25rem;
+  }
+}
+
+.mask-radial-fade {
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 30%, transparent 100%);
+}
+
+/* Lightweight scroll-reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.975);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Mobile-only full-section snap experience so each swipe frames one section */
+@media (max-width: 767px) {
+  html {
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 4rem;
+  }
+
+  main > section {
+    scroll-snap-align: start;
+    min-height: calc(100svh - 4rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  main > section > .mx-auto {
+    width: 100%;
+  }
+
+  footer {
+    scroll-snap-align: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Subtle hero entrance animation */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animation-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+/* Minimal custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
